@@ -1,8 +1,11 @@
+该函数仅在`登录界面按钮`被触发、`界面按钮的回调`事件、`发现按钮`函数、`图片链接click键`即用户主动点击操作时有效。  
 `java.showBrowser(url: String, html: String? = null, preloadJs: String? = null, config: String? = null)`  
-该函数仅在`登录界面按钮`被触发、`界面按钮的回调`事件、`发现按钮`函数、`图片链接click键`即用户主动点击操作时有效  
-第一个参数为必填参数，在html参数为空时会加载该界面，但是网络请求需要时间，影响用户体验，不建议仅填该参数  
-第二个参数是加载的本地html字符串，会将第一个参数作为基础URL，解决本地网页跨越问题  
-第三个参数是预注入js字符串，同订阅源的预注入js规则，例如    
+
+### 第一个参数为必填参数，在html参数为空时会加载该界面，但是网络请求需要时间，影响用户体验，不建议仅填该参数  
+
+### 第二个参数是加载的本地html字符串，会将第一个参数作为基础URL，解决本地网页跨越问题  
+
+### 第三个参数是预注入js字符串，同订阅源的预注入js规则，例如  
 ```js
 java.showBrowser("https://qidian.com",`
 <html>
@@ -14,8 +17,10 @@ java.toast("hello");
 <html>
 `,`window.java=java;`);
 ```
-第四个参数是json字符串配置浏览界面  
-下面是可选参数
+
+### 第四个参数是json字符串配置浏览界面  
+
+下面是可选参数  
 ```kotlin
 data class Config(
         // 底部弹窗状态相关配置
@@ -63,7 +68,8 @@ data class Config(
         var responsiveBreakpoint: Int? = null, // 响应式断点（像素），小于此宽度时使用移动端布局
     )
 ```
-实际样例      
+
+实际样例  
 ```js
 //设定圆角、禁止点击空白区域关闭弹窗
 java.showBrowser("https://qidian.com",null,null,`
