@@ -34,6 +34,7 @@ data class Config(
 
         // 交互行为相关配置
         var isDraggable: Boolean? = null, // 设置弹窗是否可以通过拖拽交互
+        var isDraggableOnNestedScroll: Boolean? = null, // 设置嵌套滚动时是否可拖拽（当WebView内容滚动到底部时）
         var significantVelocityThreshold: Int? = null, // 设置判定为快速滑动的速度阈值（像素/秒）
         var hideFriction: Float? = null, // 设置隐藏时的摩擦系数，影响拖拽回弹效果（0.0-1.0）
 
@@ -49,7 +50,6 @@ data class Config(
         // 背景相关配置
         var backgroundDimAmount: Float? = null, // 背景遮罩透明度（0.0-1.0）
         var shouldDimBackground: Boolean? = null, // 是否显示背景遮罩
-        var backgroundColor: Int? = null, // 弹窗背景颜色（ARGB格式）
 
         // WebView特定配置
         var webViewInitialScale: Int? = null, // WebView初始缩放比例 默认100
